@@ -9,7 +9,7 @@ import { useAuthStore } from '@/stores/authStore';
 interface Event {
   id?: string;
   title: string;
-  description: string;
+  description: string | null;
   start_time: string;
   end_time: string;
   is_all_day: boolean;
