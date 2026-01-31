@@ -171,11 +171,11 @@ export function EventModal({ isOpen, onClose, onSave, selectedDate, event }: Eve
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed inset-x-4 top-[10%] md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-md bg-white rounded-3xl shadow-2xl z-50 overflow-hidden"
+            className="fixed inset-x-3 top-[5%] bottom-[5%] md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-md md:max-h-[90vh] bg-white rounded-2xl md:rounded-3xl shadow-2xl z-50 flex flex-col"
           >
             {/* 헤더 */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-              <h2 className="text-lg font-bold text-gray-900">
+            <div className="flex items-center justify-between px-4 md:px-6 py-3 md:py-4 border-b border-gray-100 flex-shrink-0">
+              <h2 className="text-base md:text-lg font-bold text-gray-900">
                 {isEditing ? '일정 수정' : '새 일정'}
               </h2>
               <button
@@ -189,10 +189,10 @@ export function EventModal({ isOpen, onClose, onSave, selectedDate, event }: Eve
             </div>
 
             {/* 폼 */}
-            <form onSubmit={handleSubmit} className="p-6 space-y-5">
+            <form onSubmit={handleSubmit} className="p-4 md:p-6 space-y-4 md:space-y-5 overflow-y-auto flex-1">
               {/* 제목 */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-xs md:text-sm font-medium text-gray-700 mb-1.5">
                   제목 <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -200,78 +200,78 @@ export function EventModal({ isOpen, onClose, onSave, selectedDate, event }: Eve
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="일정 제목"
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900 placeholder:text-gray-400"
+                  className="w-full px-3 md:px-4 py-2.5 md:py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900 placeholder:text-gray-400 text-sm md:text-base"
                 />
               </div>
 
               {/* 종일 토글 */}
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-700">종일</span>
+                <span className="text-xs md:text-sm font-medium text-gray-700">종일</span>
                 <button
                   type="button"
                   onClick={() => setIsAllDay(!isAllDay)}
-                  className={`w-12 h-7 rounded-full relative transition-colors ${
+                  className={`w-11 h-6 md:w-12 md:h-7 rounded-full relative transition-colors ${
                     isAllDay ? 'bg-primary-500' : 'bg-gray-200'
                   }`}
                 >
                   <motion.div
-                    animate={{ x: isAllDay ? 20 : 0 }}
-                    className="absolute left-1 top-1 w-5 h-5 bg-white rounded-full shadow"
+                    animate={{ x: isAllDay ? 18 : 0 }}
+                    className="absolute left-1 top-1 w-4 h-4 md:w-5 md:h-5 bg-white rounded-full shadow"
                   />
                 </button>
               </div>
 
               {/* 날짜/시간 */}
-              <div className="space-y-3">
-                <div className="flex gap-3">
+              <div className="space-y-2 md:space-y-3">
+                <div className="flex gap-2 md:gap-3">
                   <div className="flex-1">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-xs md:text-sm font-medium text-gray-700 mb-1.5">
                       시작
                     </label>
                     <input
                       type="date"
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900"
+                      className="w-full px-2 md:px-4 py-2.5 md:py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900 text-sm md:text-base"
                     />
                   </div>
                   {!isAllDay && (
-                    <div className="w-28">
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <div className="w-24 md:w-28">
+                      <label className="block text-xs md:text-sm font-medium text-gray-700 mb-1.5">
                         시간
                       </label>
                       <input
                         type="time"
                         value={startTime}
                         onChange={(e) => setStartTime(e.target.value)}
-                        className="w-full px-3 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900"
+                        className="w-full px-2 md:px-3 py-2.5 md:py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900 text-sm md:text-base"
                       />
                     </div>
                   )}
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex gap-2 md:gap-3">
                   <div className="flex-1">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-xs md:text-sm font-medium text-gray-700 mb-1.5">
                       종료
                     </label>
                     <input
                       type="date"
                       value={endDate}
                       onChange={(e) => setEndDate(e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900"
+                      className="w-full px-2 md:px-4 py-2.5 md:py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900 text-sm md:text-base"
                     />
                   </div>
                   {!isAllDay && (
-                    <div className="w-28">
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <div className="w-24 md:w-28">
+                      <label className="block text-xs md:text-sm font-medium text-gray-700 mb-1.5">
                         시간
                       </label>
                       <input
                         type="time"
                         value={endTime}
                         onChange={(e) => setEndTime(e.target.value)}
-                        className="w-full px-3 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900"
+                        className="w-full px-2 md:px-3 py-2.5 md:py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900 text-sm md:text-base"
                       />
                     </div>
                   )}
@@ -280,28 +280,28 @@ export function EventModal({ isOpen, onClose, onSave, selectedDate, event }: Eve
 
               {/* 메모 */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-xs md:text-sm font-medium text-gray-700 mb-1.5">
                   메모
                 </label>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="상세 내용 (선택)"
-                  rows={3}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900 placeholder:text-gray-400 resize-none"
+                  rows={2}
+                  className="w-full px-3 md:px-4 py-2.5 md:py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900 placeholder:text-gray-400 resize-none text-sm md:text-base"
                 />
               </div>
 
               {/* 에러 메시지 */}
               {error && (
-                <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-100 rounded-xl">
-                  <span className="text-red-500">⚠️</span>
-                  <p className="text-red-600 text-sm font-medium">{error}</p>
+                <div className="flex items-center gap-2 p-2.5 md:p-3 bg-red-50 border border-red-100 rounded-xl">
+                  <span className="text-red-500 text-sm">⚠️</span>
+                  <p className="text-red-600 text-xs md:text-sm font-medium">{error}</p>
                 </div>
               )}
 
               {/* 버튼 */}
-              <div className="flex gap-3 pt-2">
+              <div className="flex gap-2 md:gap-3 pt-1 md:pt-2">
                 {isEditing && (
                   <motion.button
                     type="button"
@@ -309,7 +309,7 @@ export function EventModal({ isOpen, onClose, onSave, selectedDate, event }: Eve
                     disabled={isLoading}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="px-5 py-3 bg-red-50 text-red-600 rounded-xl font-medium hover:bg-red-100 transition-colors disabled:opacity-50"
+                    className="px-4 md:px-5 py-2.5 md:py-3 bg-red-50 text-red-600 rounded-xl font-medium hover:bg-red-100 transition-colors disabled:opacity-50 text-sm md:text-base"
                   >
                     삭제
                   </motion.button>
@@ -319,7 +319,7 @@ export function EventModal({ isOpen, onClose, onSave, selectedDate, event }: Eve
                   disabled={isLoading}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex-1 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-semibold shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 transition-all disabled:opacity-70"
+                  className="flex-1 py-2.5 md:py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-semibold shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 transition-all disabled:opacity-70 text-sm md:text-base"
                 >
                   {isLoading ? '저장 중...' : isEditing ? '수정하기' : '저장하기'}
                 </motion.button>
