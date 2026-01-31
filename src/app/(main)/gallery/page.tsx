@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { format } from 'date-fns';
 import { ko } from 'date-fns/locale';
 import { createClient } from '@/lib/supabase/client';
@@ -62,7 +62,6 @@ export default function GalleryPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ container: containerRef });
 
   const getProfile = (profileId: string) => profiles.find((p) => p.id === profileId);
 
@@ -229,22 +228,13 @@ export default function GalleryPage() {
 
   return (
     <div className="min-h-screen bg-black text-white -m-4 md:-m-6">
-      {/* 프로그레스 바 */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 z-50 origin-left"
-        style={{ scaleX: scrollYProgress }}
-      />
-
-      <div ref={containerRef} className="h-screen overflow-y-auto snap-y snap-mandatory">
-        {/* 히어로 섹션 */}
-        <section className="h-screen snap-start relative flex items-center justify-center overflow-hidden">
+      <div ref={containerRef} className="min-h-screen overflow-y-auto">
+        {/* 히어로 섹션 - 모바일 최적화 */}
+        <section className="min-h-[60vh] md:min-h-[80vh] relative flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black z-10" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black z-10" />
             {photos.length > 0 && (
-              <motion.img
-                initial={{ scale: 1.1 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 20, repeat: Infinity, repeatType: 'reverse' }}
+              <img
                 src={photos[0]?.url}
                 alt=""
                 className="w-full h-full object-cover"
@@ -252,13 +242,13 @@ export default function GalleryPage() {
             )}
           </div>
 
-          <div className="relative z-20 text-center px-6">
+          <div className="relative z-20 text-center px-4 md:px-6 py-8">
             <motion.div
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.3 }}
+              transition={{ duration: 0.8 }}
             >
-              <h1 className="text-6xl md:text-8xl font-bold tracking-tighter mb-4">
+              <h1 className="text-4xl md:text-6xl lg:text-8xl font-bold tracking-tighter mb-2 md:mb-4">
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-gray-200 to-gray-400">
                   Family
                 </span>
@@ -267,114 +257,95 @@ export default function GalleryPage() {
                   Gallery
                 </span>
               </h1>
-              <p className="text-xl md:text-2xl text-gray-400 mt-6 font-light">
+              <p className="text-base md:text-xl text-gray-400 mt-3 md:mt-6 font-light">
                 우리 가족의 소중한 순간들
               </p>
-              <div className="flex items-center justify-center gap-8 mt-10 text-gray-500">
+              <div className="flex items-center justify-center gap-4 md:gap-8 mt-6 md:mt-10 text-gray-500">
                 <div className="text-center">
-                  <div className="text-4xl font-bold text-white">{photos.length}</div>
-                  <div className="text-sm">PHOTOS</div>
+                  <div className="text-2xl md:text-4xl font-bold text-white">{photos.length}</div>
+                  <div className="text-xs md:text-sm">PHOTOS</div>
                 </div>
-                <div className="w-px h-12 bg-gray-700" />
+                <div className="w-px h-8 md:h-12 bg-gray-700" />
                 <div className="text-center">
-                  <div className="text-4xl font-bold text-white">{travelTrips.size}</div>
-                  <div className="text-sm">TRIPS</div>
+                  <div className="text-2xl md:text-4xl font-bold text-white">{travelTrips.size}</div>
+                  <div className="text-xs md:text-sm">TRIPS</div>
                 </div>
-                <div className="w-px h-12 bg-gray-700" />
+                <div className="w-px h-8 md:h-12 bg-gray-700" />
                 <div className="text-center">
-                  <div className="text-4xl font-bold text-white">{profiles.length}</div>
-                  <div className="text-sm">MEMBERS</div>
+                  <div className="text-2xl md:text-4xl font-bold text-white">{profiles.length}</div>
+                  <div className="text-xs md:text-sm">MEMBERS</div>
                 </div>
               </div>
-            </motion.div>
 
-            {/* 스크롤 인디케이터 */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.5 }}
-              className="absolute bottom-12 left-1/2 -translate-x-1/2"
-            >
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-                className="flex flex-col items-center gap-2"
+              {/* 업로드 버튼 - 히어로 내부로 이동 */}
+              <motion.button
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                onClick={() => openUploadModal()}
+                className="mt-6 md:mt-10 px-6 py-3 bg-white/10 backdrop-blur-xl border border-white/20 rounded-full text-white font-medium hover:bg-white/20 transition-all inline-flex items-center gap-2"
               >
-                <span className="text-gray-500 text-sm tracking-widest">SCROLL</span>
-                <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                 </svg>
-              </motion.div>
+                사진 업로드
+              </motion.button>
             </motion.div>
           </div>
-
-          {/* 업로드 버튼 */}
-          <motion.button
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1 }}
-            onClick={() => openUploadModal()}
-            className="absolute top-6 right-6 z-30 px-6 py-3 bg-white/10 backdrop-blur-xl border border-white/20 rounded-full text-white font-medium hover:bg-white/20 transition-all flex items-center gap-2"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-            </svg>
-            업로드
-          </motion.button>
         </section>
 
         {/* 여행 섹션 */}
-        <section className="min-h-screen snap-start relative py-20">
+        <section className="relative py-10 md:py-20">
           <div className="absolute inset-0 bg-gradient-to-b from-black via-blue-950/30 to-black" />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mb-16"
+              className="mb-8 md:mb-16"
             >
-              <div className="flex items-center gap-4 mb-4">
-                <span className="text-5xl">✈️</span>
+              <div className="flex items-center gap-3 md:gap-4 mb-2 md:mb-4">
+                <span className="text-3xl md:text-5xl">✈️</span>
                 <div>
-                  <h2 className="text-5xl md:text-7xl font-bold tracking-tight">여행</h2>
-                  <p className="text-gray-500 text-lg mt-2">TRAVEL MEMORIES</p>
+                  <h2 className="text-3xl md:text-5xl lg:text-7xl font-bold tracking-tight">여행</h2>
+                  <p className="text-gray-500 text-sm md:text-lg mt-1 md:mt-2">TRAVEL MEMORIES</p>
                 </div>
               </div>
-              <div className="h-1 w-32 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full mt-6" />
+              <div className="h-1 w-20 md:w-32 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full mt-4 md:mt-6" />
             </motion.div>
 
             {travelTrips.size === 0 ? (
               <motion.div
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 onClick={() => openUploadModal('travel')}
-                className="aspect-video max-w-2xl mx-auto rounded-3xl border border-white/10 bg-white/5 backdrop-blur flex flex-col items-center justify-center cursor-pointer hover:bg-white/10 transition-all"
+                className="aspect-video max-w-lg mx-auto rounded-2xl md:rounded-3xl border border-white/10 bg-white/5 backdrop-blur flex flex-col items-center justify-center cursor-pointer hover:bg-white/10 transition-all p-6"
               >
-                <div className="text-6xl mb-4">✈️</div>
-                <p className="text-gray-400 text-xl">첫 번째 여행 사진을 추가해보세요</p>
-                <p className="text-gray-600 mt-2">클릭하여 업로드</p>
+                <div className="text-4xl md:text-6xl mb-3 md:mb-4">✈️</div>
+                <p className="text-gray-400 text-base md:text-xl text-center">첫 번째 여행 사진을 추가해보세요</p>
+                <p className="text-gray-600 mt-2 text-sm">탭하여 업로드</p>
               </motion.div>
             ) : (
-              <div className="space-y-20">
+              <div className="space-y-12 md:space-y-20">
                 {Array.from(travelTrips.entries()).map(([tripName, tripPhotos], tripIndex) => (
                   <motion.div
                     key={tripName}
-                    initial={{ opacity: 0, y: 50 }}
+                    initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
+                    viewport={{ once: true }}
                     transition={{ delay: tripIndex * 0.1 }}
                   >
                     {/* 여행 제목 */}
-                    <div className="flex items-center justify-between mb-8">
-                      <div className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-2xl">
+                    <div className="flex items-center justify-between mb-4 md:mb-8">
+                      <div className="flex items-center gap-3 md:gap-4">
+                        <div className="w-10 h-10 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center text-lg md:text-2xl">
                           {TRAVEL_PRESETS.find(p => tripName.includes(p.name))?.icon || '🌍'}
                         </div>
                         <div>
-                          <h3 className="text-3xl font-bold">{tripName}</h3>
-                          <p className="text-gray-500">{tripPhotos.length}장의 추억</p>
+                          <h3 className="text-xl md:text-3xl font-bold">{tripName}</h3>
+                          <p className="text-gray-500 text-sm md:text-base">{tripPhotos.length}장의 추억</p>
                         </div>
                       </div>
                       <button
@@ -384,14 +355,14 @@ export default function GalleryPage() {
                           setSelectedPhoto(tripPhotos[0]);
                           setPhotoIndex(0);
                         }}
-                        className="px-5 py-2 border border-white/20 rounded-full text-sm hover:bg-white/10 transition-all"
+                        className="px-3 md:px-5 py-1.5 md:py-2 border border-white/20 rounded-full text-xs md:text-sm hover:bg-white/10 transition-all"
                       >
                         전체보기
                       </button>
                     </div>
 
                     {/* 여행 사진 그리드 */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
                       {tripPhotos.slice(0, 4).map((photo, index) => {
                         const isFeature = index === 0;
                         return (
@@ -473,24 +444,24 @@ export default function GalleryPage() {
         </section>
 
         {/* 스튜디오 섹션 */}
-        <section className="min-h-screen snap-start relative py-20">
+        <section className="relative py-10 md:py-20">
           <div className="absolute inset-0 bg-gradient-to-b from-black via-purple-950/30 to-black" />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mb-16"
+              className="mb-8 md:mb-16"
             >
-              <div className="flex items-center gap-4 mb-4">
-                <span className="text-5xl">📸</span>
+              <div className="flex items-center gap-3 md:gap-4 mb-2 md:mb-4">
+                <span className="text-3xl md:text-5xl">📸</span>
                 <div>
-                  <h2 className="text-5xl md:text-7xl font-bold tracking-tight">스튜디오</h2>
-                  <p className="text-gray-500 text-lg mt-2">STUDIO PORTRAITS</p>
+                  <h2 className="text-3xl md:text-5xl lg:text-7xl font-bold tracking-tight">스튜디오</h2>
+                  <p className="text-gray-500 text-sm md:text-lg mt-1 md:mt-2">STUDIO PORTRAITS</p>
                 </div>
               </div>
-              <div className="h-1 w-32 bg-gradient-to-r from-purple-500 to-pink-400 rounded-full mt-6" />
+              <div className="h-1 w-20 md:w-32 bg-gradient-to-r from-purple-500 to-pink-400 rounded-full mt-4 md:mt-6" />
             </motion.div>
 
             {(() => {
@@ -609,24 +580,24 @@ export default function GalleryPage() {
         </section>
 
         {/* 일상 섹션 */}
-        <section className="min-h-screen snap-start relative py-20">
+        <section className="relative py-10 md:py-20">
           <div className="absolute inset-0 bg-gradient-to-b from-black via-orange-950/20 to-black" />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6">
+          <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mb-16"
+              className="mb-8 md:mb-16"
             >
-              <div className="flex items-center gap-4 mb-4">
-                <span className="text-5xl">🏠</span>
+              <div className="flex items-center gap-3 md:gap-4 mb-2 md:mb-4">
+                <span className="text-3xl md:text-5xl">🏠</span>
                 <div>
-                  <h2 className="text-5xl md:text-7xl font-bold tracking-tight">일상</h2>
-                  <p className="text-gray-500 text-lg mt-2">DAILY MOMENTS</p>
+                  <h2 className="text-3xl md:text-5xl lg:text-7xl font-bold tracking-tight">일상</h2>
+                  <p className="text-gray-500 text-sm md:text-lg mt-1 md:mt-2">DAILY MOMENTS</p>
                 </div>
               </div>
-              <div className="h-1 w-32 bg-gradient-to-r from-amber-500 to-orange-400 rounded-full mt-6" />
+              <div className="h-1 w-20 md:w-32 bg-gradient-to-r from-amber-500 to-orange-400 rounded-full mt-4 md:mt-6" />
             </motion.div>
 
             {(() => {
@@ -712,8 +683,8 @@ export default function GalleryPage() {
         </section>
 
         {/* 푸터 */}
-        <footer className="py-20 text-center">
-          <p className="text-gray-600">© 2024 {family?.name || "Family"} Gallery</p>
+        <footer className="py-10 md:py-20 text-center">
+          <p className="text-gray-600 text-sm">© 2026 {family?.name || "Family"} Gallery</p>
         </footer>
       </div>
 
@@ -729,33 +700,33 @@ export default function GalleryPage() {
               className="fixed inset-0 bg-black/80 backdrop-blur-xl z-50"
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 50 }}
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 50 }}
-              className="fixed inset-4 md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-xl bg-gray-900 rounded-3xl shadow-2xl z-50 overflow-hidden flex flex-col max-h-[90vh] border border-white/10"
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-24px)] max-w-xl bg-gray-900 rounded-2xl md:rounded-3xl shadow-2xl z-50 flex flex-col max-h-[85vh] border border-white/10"
             >
               {/* 모달 헤더 */}
-              <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
+              <div className="flex items-center justify-between px-4 md:px-6 py-4 md:py-5 border-b border-white/10 flex-shrink-0">
                 <div>
-                  <h2 className="text-xl font-bold text-white">사진 업로드</h2>
-                  <p className="text-gray-500 text-sm mt-0.5">소중한 순간을 갤러리에 추가해요</p>
+                  <h2 className="text-base md:text-xl font-bold text-white">사진 업로드</h2>
+                  <p className="text-gray-500 text-xs md:text-sm mt-0.5">소중한 순간을 갤러리에 추가해요</p>
                 </div>
                 <button
                   onClick={() => setIsUploadModalOpen(false)}
-                  className="w-10 h-10 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors"
+                  className="w-8 h-8 md:w-10 md:h-10 rounded-full hover:bg-white/10 flex items-center justify-center transition-colors"
                 >
-                  <svg className="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 md:w-6 md:h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
               </div>
 
               {/* 모달 내용 */}
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 md:space-y-6">
                 {/* 카테고리 선택 */}
                 <div>
-                  <label className="block text-sm font-semibold text-gray-300 mb-3">카테고리</label>
-                  <div className="grid grid-cols-3 gap-3">
+                  <label className="block text-xs md:text-sm font-semibold text-gray-300 mb-2 md:mb-3">카테고리</label>
+                  <div className="grid grid-cols-3 gap-2 md:gap-3">
                     {CATEGORIES.map((cat) => (
                       <motion.button
                         key={cat.id}
@@ -767,18 +738,17 @@ export default function GalleryPage() {
                             setShowTripInput(false);
                           }
                         }}
-                        whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
-                        className={`p-4 rounded-2xl border-2 transition-all ${
+                        className={`p-3 md:p-4 rounded-xl md:rounded-2xl border-2 transition-all ${
                           uploadCategory === cat.id
                             ? 'border-white/50 bg-white/10'
                             : 'border-white/10 hover:border-white/20'
                         }`}
                       >
-                        <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${cat.gradient} flex items-center justify-center text-xl mx-auto mb-2`}>
+                        <div className={`w-8 h-8 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-gradient-to-br ${cat.gradient} flex items-center justify-center text-base md:text-xl mx-auto mb-1.5 md:mb-2`}>
                           {cat.icon}
                         </div>
-                        <span className={`text-sm font-medium ${
+                        <span className={`text-xs md:text-sm font-medium ${
                           uploadCategory === cat.id ? 'text-white' : 'text-gray-400'
                         }`}>
                           {cat.label}
@@ -962,7 +932,7 @@ export default function GalleryPage() {
               <img
                 src={selectedPhoto.url}
                 alt=""
-                className="w-full h-full object-cover blur-3xl opacity-30 scale-110"
+                className="w-full h-full object-cover blur-3xl opacity-20 scale-110"
               />
             </div>
 
@@ -973,18 +943,18 @@ export default function GalleryPage() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               transition={{ type: 'spring', damping: 25 }}
-              className="relative z-10 max-w-[90vw] max-h-[85vh]"
+              className="relative z-10 w-full h-full flex items-center justify-center p-4 md:p-8"
             >
               <img
                 src={selectedPhoto.url}
                 alt=""
-                className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
+                className="max-w-full max-h-[70vh] md:max-h-[80vh] object-contain rounded-lg shadow-2xl"
               />
             </motion.div>
 
-            {/* 상단 바 */}
-            <div className="absolute top-0 left-0 right-0 p-6 flex items-center justify-between z-20">
-              <div className="flex items-center gap-4">
+            {/* 상단 바 - 모바일 최적화 */}
+            <div className="absolute top-0 left-0 right-0 p-3 md:p-6 flex items-center justify-between z-20 bg-gradient-to-b from-black/60 to-transparent">
+              <div className="flex items-center gap-2 md:gap-4 min-w-0">
                 {(() => {
                   const uploader = getProfile(selectedPhoto.uploaded_by);
                   const cat = CATEGORIES.find(c => c.id === (selectedPhoto.category || 'daily'));
@@ -992,18 +962,17 @@ export default function GalleryPage() {
                     <>
                       {uploader && (
                         <div
-                          className="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold ring-2 ring-white/30"
+                          className="w-8 h-8 md:w-12 md:h-12 rounded-full flex items-center justify-center text-white font-bold text-sm md:text-base ring-2 ring-white/30 flex-shrink-0"
                           style={{ backgroundColor: uploader.color }}
                         >
                           {uploader.display_name.charAt(0)}
                         </div>
                       )}
-                      <div>
-                        <p className="text-white font-medium text-lg">{uploader?.display_name}</p>
-                        <p className="text-gray-400 text-sm flex items-center gap-2">
-                          <span>{cat?.icon} {cat?.label}</span>
-                          {selectedPhoto.trip_name && <span>• {selectedPhoto.trip_name}</span>}
-                          <span>• {format(new Date(selectedPhoto.created_at), 'yyyy년 M월 d일', { locale: ko })}</span>
+                      <div className="min-w-0">
+                        <p className="text-white font-medium text-sm md:text-lg truncate">{uploader?.display_name}</p>
+                        <p className="text-gray-400 text-xs md:text-sm truncate">
+                          {cat?.icon} {cat?.label}
+                          {selectedPhoto.trip_name && ` • ${selectedPhoto.trip_name}`}
                         </p>
                       </div>
                     </>
@@ -1011,11 +980,11 @@ export default function GalleryPage() {
                 })()}
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 md:gap-3 flex-shrink-0">
                 {selectedPhoto.uploaded_by === profile?.id && (
                   <button
                     onClick={() => handleDelete(selectedPhoto)}
-                    className="px-4 py-2 bg-red-500/80 hover:bg-red-500 text-white rounded-full text-sm transition-colors"
+                    className="px-3 md:px-4 py-1.5 md:py-2 bg-red-500/80 hover:bg-red-500 text-white rounded-full text-xs md:text-sm transition-colors"
                   >
                     삭제
                   </button>
@@ -1026,51 +995,50 @@ export default function GalleryPage() {
                     setViewingCategory(null);
                     setViewingTrip(null);
                   }}
-                  className="w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"
+                  className="w-10 h-10 md:w-12 md:h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"
                 >
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
               </div>
             </div>
 
-            {/* 네비게이션 */}
+            {/* 네비게이션 - 모바일에서 작게 */}
             <button
               onClick={() => navigatePhoto('prev')}
-              className="absolute left-6 top-1/2 -translate-y-1/2 w-14 h-14 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-20"
+              className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-20"
             >
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </button>
             <button
               onClick={() => navigatePhoto('next')}
-              className="absolute right-6 top-1/2 -translate-y-1/2 w-14 h-14 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-20"
+              className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors z-20"
             >
-              <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 md:w-8 md:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>
 
-            {/* 하단 썸네일 */}
-            <div className="absolute bottom-6 left-0 right-0 z-20">
-              <div className="flex justify-center gap-2 px-6 overflow-x-auto pb-2">
+            {/* 하단 썸네일 - 모바일 최적화 */}
+            <div className="absolute bottom-4 md:bottom-6 left-0 right-0 z-20">
+              <div className="flex justify-center gap-1.5 md:gap-2 px-4 md:px-6 overflow-x-auto pb-2">
                 {(viewingTrip
                   ? photos.filter(p => p.trip_name === viewingTrip)
                   : viewingCategory
                     ? getPhotosByCategory(viewingCategory)
                     : photos
-                ).slice(0, 10).map((photo, index) => (
+                ).slice(0, 8).map((photo, index) => (
                   <motion.button
                     key={photo.id}
                     onClick={() => {
                       setSelectedPhoto(photo);
                       setPhotoIndex(index);
                     }}
-                    whileHover={{ scale: 1.1 }}
-                    className={`w-16 h-16 rounded-lg overflow-hidden flex-shrink-0 transition-all ${
-                      selectedPhoto.id === photo.id ? 'ring-2 ring-white' : 'opacity-50 hover:opacity-100'
+                    className={`w-12 h-12 md:w-16 md:h-16 rounded-lg overflow-hidden flex-shrink-0 transition-all ${
+                      selectedPhoto.id === photo.id ? 'ring-2 ring-white' : 'opacity-50'
                     }`}
                   >
                     <img src={photo.url} alt="" className="w-full h-full object-cover" />
@@ -1079,8 +1047,8 @@ export default function GalleryPage() {
               </div>
             </div>
 
-            {/* 키보드 힌트 */}
-            <div className="absolute bottom-24 left-1/2 -translate-x-1/2 text-gray-500 text-sm z-20">
+            {/* 키보드 힌트 - 모바일에서 숨김 */}
+            <div className="hidden md:block absolute bottom-24 left-1/2 -translate-x-1/2 text-gray-500 text-sm z-20">
               ← → 키로 이동 • ESC로 닫기
             </div>
           </motion.div>
