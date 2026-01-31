@@ -216,7 +216,7 @@ export default function CalendarPage() {
         {/* 날짜 그리드 */}
         <div className="grid grid-cols-7">
           {emptyDays.map((_, i) => (
-            <div key={`empty-${i}`} className="min-h-[70px] md:min-h-[90px] border-b border-r border-gray-50" />
+            <div key={`empty-${i}`} className="min-h-[100px] md:min-h-[120px] border-b border-r border-gray-50" />
           ))}
           {days.map((day) => {
             const dayEvents = events.filter((event) =>
@@ -229,7 +229,7 @@ export default function CalendarPage() {
                 key={day.toISOString()}
                 onClick={() => handleDateClick(day)}
                 whileHover={{ backgroundColor: 'rgba(0,0,0,0.02)' }}
-                className={`min-h-[70px] md:min-h-[90px] p-1 md:p-1.5 border-b border-r border-gray-50 cursor-pointer transition-colors ${
+                className={`min-h-[100px] md:min-h-[120px] p-1 md:p-1.5 border-b border-r border-gray-50 cursor-pointer transition-colors ${
                   !isSameMonth(day, currentDate) ? 'opacity-30' : ''
                 }`}
               >
@@ -249,7 +249,7 @@ export default function CalendarPage() {
                   </span>
                   {/* 이벤트 표시 */}
                   <div className="mt-0.5 md:mt-1 space-y-0.5">
-                    {dayEvents.slice(0, 3).map((event) => (
+                    {dayEvents.slice(0, 5).map((event) => (
                       <motion.div
                         key={event.id}
                         onClick={(e) => handleEventClick(event, e)}
@@ -260,9 +260,9 @@ export default function CalendarPage() {
                         {event.title}
                       </motion.div>
                     ))}
-                    {dayEvents.length > 3 && (
+                    {dayEvents.length > 5 && (
                       <div className="text-[10px] md:text-xs text-gray-400 px-1">
-                        +{dayEvents.length - 3}개
+                        +{dayEvents.length - 5}개
                       </div>
                     )}
                   </div>
