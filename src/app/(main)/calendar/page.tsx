@@ -60,11 +60,6 @@ export default function CalendarPage() {
   const goToNextMonth = () => setCurrentDate(addMonths(currentDate, 1));
   const goToToday = () => setCurrentDate(new Date());
 
-  // 프로필 ID로 프로필 정보 찾기
-  const getProfile = (profileId: string) => {
-    return profiles.find((p) => p.id === profileId);
-  };
-
   // 일정 및 프로필 조회
   const fetchEvents = useCallback(async () => {
     if (!family?.id) {
@@ -142,30 +137,25 @@ export default function CalendarPage() {
     setIsModalOpen(true);
   };
 
-  // 오늘의 일정
-  const todayEvents = events.filter((event) =>
-    isSameDay(new Date(event.start_time), new Date())
-  );
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="space-y-5"
+      className="space-y-3"
     >
       {/* 헤더 */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">캘린더</h1>
-          <p className="text-gray-500 text-sm">가족 일정을 한눈에</p>
+          <h1 className="text-xl md:text-2xl font-bold text-gray-900">캘린더</h1>
+          <p className="text-gray-500 text-xs md:text-sm">가족 일정을 한눈에</p>
         </div>
         <motion.button
           onClick={handleAddEvent}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
-          className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 transition-shadow"
+          className="flex items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2 md:py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 transition-shadow text-sm md:text-base"
         >
-          <span className="text-lg">+</span>
+          <span className="text-base md:text-lg">+</span>
           <span>일정 추가</span>
         </motion.button>
       </div>
@@ -173,28 +163,28 @@ export default function CalendarPage() {
       {/* 캘린더 카드 */}
       <div className="bg-white rounded-3xl shadow-soft-lg border border-gray-100 overflow-hidden">
         {/* 월 네비게이션 */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between px-3 md:px-6 py-3 md:py-5 border-b border-gray-100">
+          <div className="flex items-center gap-1 md:gap-3">
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={goToPrevMonth}
-              className="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 text-gray-500 transition-colors"
+              className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 text-gray-500 transition-colors"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </motion.button>
-            <h2 className="text-xl font-bold text-gray-900 min-w-[140px] text-center">
+            <h2 className="text-base md:text-xl font-bold text-gray-900 min-w-[100px] md:min-w-[140px] text-center">
               {format(currentDate, 'yyyy년 M월', { locale: ko })}
             </h2>
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={goToNextMonth}
-              className="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 text-gray-500 transition-colors"
+              className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-xl hover:bg-gray-100 text-gray-500 transition-colors"
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </motion.button>
@@ -203,7 +193,7 @@ export default function CalendarPage() {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={goToToday}
-            className="px-4 py-2 text-sm font-medium text-primary-600 bg-primary-50 rounded-lg hover:bg-primary-100 transition-colors"
+            className="px-3 md:px-4 py-1.5 md:py-2 text-xs md:text-sm font-medium text-primary-600 bg-primary-50 rounded-lg hover:bg-primary-100 transition-colors"
           >
             오늘
           </motion.button>
@@ -214,7 +204,7 @@ export default function CalendarPage() {
           {WEEKDAYS.map((day, i) => (
             <div
               key={day}
-              className={`py-3 text-center text-sm font-medium ${
+              className={`py-2 md:py-3 text-center text-xs md:text-sm font-medium ${
                 i === 0 ? 'text-red-400' : i === 6 ? 'text-blue-400' : 'text-gray-400'
               }`}
             >
@@ -226,7 +216,7 @@ export default function CalendarPage() {
         {/* 날짜 그리드 */}
         <div className="grid grid-cols-7">
           {emptyDays.map((_, i) => (
-            <div key={`empty-${i}`} className="aspect-square border-b border-r border-gray-50" />
+            <div key={`empty-${i}`} className="min-h-[70px] md:min-h-[90px] border-b border-r border-gray-50" />
           ))}
           {days.map((day) => {
             const dayEvents = events.filter((event) =>
@@ -239,13 +229,13 @@ export default function CalendarPage() {
                 key={day.toISOString()}
                 onClick={() => handleDateClick(day)}
                 whileHover={{ backgroundColor: 'rgba(0,0,0,0.02)' }}
-                className={`aspect-square p-1.5 border-b border-r border-gray-50 cursor-pointer transition-colors ${
+                className={`min-h-[70px] md:min-h-[90px] p-1 md:p-1.5 border-b border-r border-gray-50 cursor-pointer transition-colors ${
                   !isSameMonth(day, currentDate) ? 'opacity-30' : ''
                 }`}
               >
-                <div className={`h-full rounded-xl p-1.5 ${isToday(day) ? 'bg-primary-50' : ''}`}>
+                <div className={`h-full rounded-lg md:rounded-xl p-1 md:p-1.5 ${isToday(day) ? 'bg-primary-50' : ''}`}>
                   <span
-                    className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-sm font-medium ${
+                    className={`inline-flex items-center justify-center w-6 h-6 md:w-7 md:h-7 rounded-full text-xs md:text-sm font-medium ${
                       isToday(day)
                         ? 'bg-primary-500 text-white'
                         : dayOfWeek === 0
@@ -258,21 +248,21 @@ export default function CalendarPage() {
                     {format(day, 'd')}
                   </span>
                   {/* 이벤트 표시 */}
-                  <div className="mt-1 space-y-0.5">
-                    {dayEvents.slice(0, 2).map((event) => (
+                  <div className="mt-0.5 md:mt-1 space-y-0.5">
+                    {dayEvents.slice(0, 3).map((event) => (
                       <motion.div
                         key={event.id}
                         onClick={(e) => handleEventClick(event, e)}
                         whileHover={{ scale: 1.02 }}
-                        className="text-xs px-1.5 py-0.5 rounded-md truncate text-white font-medium cursor-pointer"
+                        className="text-[10px] md:text-xs px-1 md:px-1.5 py-0.5 rounded-md truncate text-white font-medium cursor-pointer"
                         style={{ backgroundColor: event.color }}
                       >
                         {event.title}
                       </motion.div>
                     ))}
-                    {dayEvents.length > 2 && (
-                      <div className="text-xs text-gray-400 px-1">
-                        +{dayEvents.length - 2}개
+                    {dayEvents.length > 3 && (
+                      <div className="text-[10px] md:text-xs text-gray-400 px-1">
+                        +{dayEvents.length - 3}개
                       </div>
                     )}
                   </div>
@@ -281,57 +271,6 @@ export default function CalendarPage() {
             );
           })}
         </div>
-      </div>
-
-      {/* 오늘의 일정 */}
-      <div className="bg-white rounded-2xl shadow-soft border border-gray-100 p-5">
-        <h3 className="font-bold text-gray-900 mb-4">오늘의 일정</h3>
-        {isLoading ? (
-          <div className="text-center py-8 text-gray-400">불러오는 중...</div>
-        ) : todayEvents.length === 0 ? (
-          <div className="text-center py-8 text-gray-400">
-            오늘 일정이 없습니다
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {todayEvents.map((event) => {
-              const creator = getProfile(event.created_by);
-              return (
-                <motion.div
-                  key={event.id}
-                  onClick={(e) => handleEventClick(event, e as React.MouseEvent)}
-                  whileHover={{ x: 4 }}
-                  className="flex items-center gap-4 p-3 rounded-xl bg-gray-50 cursor-pointer"
-                >
-                  <div
-                    className="w-1 h-12 rounded-full"
-                    style={{ backgroundColor: event.color }}
-                  />
-                  <div className="flex-1 min-w-0">
-                    <p className="font-medium text-gray-900 truncate">{event.title}</p>
-                    <p className="text-sm text-gray-500">
-                      {event.is_all_day
-                        ? '종일'
-                        : `${format(new Date(event.start_time), 'HH:mm')} - ${format(
-                            new Date(event.end_time),
-                            'HH:mm'
-                          )}`}
-                    </p>
-                  </div>
-                  {creator && (
-                    <div
-                      className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold"
-                      style={{ backgroundColor: creator.color }}
-                      title={creator.display_name}
-                    >
-                      {creator.display_name.charAt(0)}
-                    </div>
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
-        )}
       </div>
 
       {/* 일정 모달 */}

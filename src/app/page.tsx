@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useAuthStore } from '@/stores/authStore';
@@ -62,9 +61,7 @@ export default function LandingPage() {
                 <span className="text-gray-400">Family</span>
               </h1>
               <p className="text-lg md:text-xl text-gray-500 max-w-lg mx-auto leading-relaxed font-light">
-                가족의 일정과 소중한 순간들을
-                <br className="hidden md:block" />
-                한 곳에서 함께 관리하세요
+                우리가족 캘린더
               </p>
             </motion.div>
 
@@ -98,53 +95,6 @@ export default function LandingPage() {
               </motion.button>
             </motion.div>
 
-            {/* 기능 카드 */}
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto"
-            >
-              <Link href="/calendar" className="group">
-                <motion.div
-                  whileHover={{ y: -4 }}
-                  className="relative p-8 bg-white rounded-3xl border border-gray-100 transition-all duration-300 hover:border-gray-200 hover:shadow-xl hover:shadow-gray-100"
-                >
-                  <div className="flex items-start justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center group-hover:bg-gray-100 transition-colors">
-                      <span className="text-2xl">📅</span>
-                    </div>
-                    <svg className="w-5 h-5 text-gray-300 group-hover:text-gray-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 17L17 7M17 7H7M17 7V17" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">캘린더</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    가족 모두의 일정을 한눈에 확인하고 공유하세요
-                  </p>
-                </motion.div>
-              </Link>
-
-              <Link href="/gallery" className="group">
-                <motion.div
-                  whileHover={{ y: -4 }}
-                  className="relative p-8 bg-white rounded-3xl border border-gray-100 transition-all duration-300 hover:border-gray-200 hover:shadow-xl hover:shadow-gray-100"
-                >
-                  <div className="flex items-start justify-between mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-gray-50 flex items-center justify-center group-hover:bg-gray-100 transition-colors">
-                      <span className="text-2xl">📸</span>
-                    </div>
-                    <svg className="w-5 h-5 text-gray-300 group-hover:text-gray-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 17L17 7M17 7H7M17 7V17" />
-                    </svg>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">갤러리</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">
-                    소중한 추억을 사진으로 기록하고 함께 감상하세요
-                  </p>
-                </motion.div>
-              </Link>
-            </motion.div>
           </div>
         </main>
 
@@ -155,21 +105,10 @@ export default function LandingPage() {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="px-8 py-8"
         >
-          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="max-w-6xl mx-auto flex items-center justify-center">
             <p className="text-gray-400 text-sm">
-              © 2024 정호's Family
+              © 2026 정호's Family
             </p>
-            <div className="flex items-center gap-6">
-              <Link href="/calendar" className="text-gray-400 hover:text-gray-600 text-sm transition-colors">
-                캘린더
-              </Link>
-              <Link href="/gallery" className="text-gray-400 hover:text-gray-600 text-sm transition-colors">
-                갤러리
-              </Link>
-              <Link href="/settings" className="text-gray-400 hover:text-gray-600 text-sm transition-colors">
-                설정
-              </Link>
-            </div>
           </div>
         </motion.footer>
       </div>
