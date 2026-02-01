@@ -7,6 +7,8 @@ interface Profile {
   display_name: string;
   color: string;
   role: string;
+  birthday?: string; // YYYY-MM-DD 또는 MM-DD 형식
+  birthday_type?: 'solar' | 'lunar'; // 양력/음력
 }
 
 interface Family {

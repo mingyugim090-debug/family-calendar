@@ -11,6 +11,8 @@ interface Profile {
   display_name: string;
   color: string;
   role: string;
+  birthday?: string;
+  birthday_type?: 'solar' | 'lunar';
 }
 
 const container = {
@@ -39,6 +41,8 @@ export default function SettingsPage() {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editName, setEditName] = useState('');
   const [editColor, setEditColor] = useState('');
+  const [editBirthday, setEditBirthday] = useState('');
+  const [editBirthdayType, setEditBirthdayType] = useState<'solar' | 'lunar'>('solar');
   const [isLoading, setIsLoading] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -50,7 +54,7 @@ export default function SettingsPage() {
       const supabase = createClient();
       const { data } = await supabase
         .from('profiles')
-        .select('id, display_name, color, role')
+        .select('id, display_name, color, role, birthday, birthday_type')
         .eq('family_id', family.id)
         .order('created_at', { ascending: true });
 
@@ -85,6 +89,8 @@ export default function SettingsPage() {
     if (profile) {
       setEditName(profile.display_name);
       setEditColor(profile.color);
+      setEditBirthday(profile.birthday || '');
+      setEditBirthdayType(profile.birthday_type || 'solar');
       setIsEditModalOpen(true);
     }
   };
@@ -100,6 +106,8 @@ export default function SettingsPage() {
         .update({
           display_name: editName.trim(),
           color: editColor,
+          birthday: editBirthday || null,
+          birthday_type: editBirthdayType,
         })
         .eq('id', profile.id);
 
@@ -107,7 +115,13 @@ export default function SettingsPage() {
 
       // 로컬 상태 업데이트
       login(
-        { ...profile, display_name: editName.trim(), color: editColor },
+        {
+          ...profile,
+          display_name: editName.trim(),
+          color: editColor,
+          birthday: editBirthday || undefined,
+          birthday_type: editBirthdayType,
+        },
         family
       );
 
@@ -125,12 +139,12 @@ export default function SettingsPage() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="space-y-5"
+      className="space-y-3 md:space-y-5"
     >
       {/* 헤더 */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">설정</h1>
-        <p className="text-gray-500 text-sm">앱 설정 및 가족 관리</p>
+        <h1 className="text-xl md:text-2xl font-bold text-gray-900">설정</h1>
+        <p className="text-gray-500 text-xs md:text-sm">앱 설정 및 가족 관리</p>
       </div>
 
       {/* 프로필 카드 */}
@@ -138,19 +152,19 @@ export default function SettingsPage() {
         variants={item}
         initial="hidden"
         animate="show"
-        className="bg-gradient-to-br from-primary-500 to-secondary-500 rounded-3xl p-6 text-white shadow-lg shadow-primary-500/25"
+        className="bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl md:rounded-3xl p-4 md:p-6 text-white shadow-lg shadow-primary-500/25"
       >
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 md:gap-4">
           <div
-            className="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg"
+            className="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl flex items-center justify-center text-xl md:text-2xl font-bold shadow-lg"
             style={{ backgroundColor: profile?.color || '#FF6B6B' }}
           >
             {profile?.display_name?.charAt(0) || '?'}
           </div>
-          <div className="flex-1">
-            <h2 className="text-xl font-bold">{profile?.display_name || '게스트'}</h2>
-            <p className="text-white/80 text-sm">{family?.name || '가족 없음'}</p>
-            <p className="text-white/60 text-xs mt-1">
+          <div className="flex-1 min-w-0">
+            <h2 className="text-lg md:text-xl font-bold truncate">{profile?.display_name || '게스트'}</h2>
+            <p className="text-white/80 text-xs md:text-sm truncate">{family?.name || '가족 없음'}</p>
+            <p className="text-white/60 text-[10px] md:text-xs mt-0.5">
               {profile?.role === 'admin' ? '관리자' : '구성원'}
             </p>
           </div>
@@ -158,7 +172,7 @@ export default function SettingsPage() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={openEditModal}
-            className="px-4 py-2 bg-white/20 backdrop-blur rounded-xl text-sm font-medium hover:bg-white/30 transition-colors"
+            className="px-3 md:px-4 py-1.5 md:py-2 bg-white/20 backdrop-blur rounded-lg md:rounded-xl text-xs md:text-sm font-medium hover:bg-white/30 transition-colors flex-shrink-0"
           >
             수정
           </motion.button>
@@ -172,35 +186,44 @@ export default function SettingsPage() {
           variants={item}
           className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden"
         >
-          <div className="px-5 py-3 border-b border-gray-100">
-            <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+          <div className="px-4 md:px-5 py-2.5 md:py-3 border-b border-gray-100">
+            <h3 className="text-[10px] md:text-xs font-semibold text-gray-400 uppercase tracking-wider">
               가족 구성원
             </h3>
           </div>
-          <div className="p-4 space-y-3">
+          <div className="p-3 md:p-4 space-y-2 md:space-y-3">
             {familyMembers.map((member) => (
               <div
                 key={member.id}
-                className={`flex items-center gap-3 p-3 rounded-xl ${
+                className={`flex items-center gap-2.5 md:gap-3 p-2.5 md:p-3 rounded-lg md:rounded-xl ${
                   member.id === profile?.id ? 'bg-primary-50 border border-primary-100' : 'bg-gray-50'
                 }`}
               >
                 <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold shadow"
+                  className="w-9 h-9 md:w-10 md:h-10 rounded-lg md:rounded-xl flex items-center justify-center text-white text-sm md:text-base font-bold shadow"
                   style={{ backgroundColor: member.color }}
                 >
                   {member.display_name.charAt(0)}
                 </div>
-                <div className="flex-1">
-                  <p className="font-medium text-gray-900">
+                <div className="flex-1 min-w-0">
+                  <p className="font-medium text-gray-900 text-sm md:text-base truncate">
                     {member.display_name}
                     {member.id === profile?.id && (
-                      <span className="ml-2 text-xs text-primary-500">(나)</span>
+                      <span className="ml-1.5 text-[10px] md:text-xs text-primary-500">(나)</span>
                     )}
                   </p>
-                  <p className="text-xs text-gray-500">
-                    {member.role === 'admin' ? '관리자' : '구성원'}
-                  </p>
+                  <div className="flex items-center gap-1.5 md:gap-2 text-[10px] md:text-xs text-gray-500">
+                    <span>{member.role === 'admin' ? '관리자' : '구성원'}</span>
+                    {member.birthday && (
+                      <>
+                        <span>•</span>
+                        <span className="truncate">
+                          {member.birthday_type === 'lunar' ? '음력 ' : ''}
+                          {member.birthday.split('-').slice(1).join('월 ')}일 생
+                        </span>
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}
@@ -212,8 +235,8 @@ export default function SettingsPage() {
           variants={item}
           className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden"
         >
-          <div className="px-5 py-3 border-b border-gray-100">
-            <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+          <div className="px-4 md:px-5 py-2.5 md:py-3 border-b border-gray-100">
+            <h3 className="text-[10px] md:text-xs font-semibold text-gray-400 uppercase tracking-wider">
               가족 정보
             </h3>
           </div>
@@ -240,8 +263,8 @@ export default function SettingsPage() {
           variants={item}
           className="bg-white rounded-2xl shadow-soft border border-gray-100 overflow-hidden"
         >
-          <div className="px-5 py-3 border-b border-gray-100">
-            <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider">정보</h3>
+          <div className="px-4 md:px-5 py-2.5 md:py-3 border-b border-gray-100">
+            <h3 className="text-[10px] md:text-xs font-semibold text-gray-400 uppercase tracking-wider">정보</h3>
           </div>
           <SettingItem
             icon="📱"
@@ -258,12 +281,12 @@ export default function SettingsPage() {
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.99 }}
             onClick={handleLogout}
-            className="w-full bg-white rounded-2xl shadow-soft border border-gray-100 px-5 py-4 flex items-center gap-4 hover:bg-red-50 hover:border-red-100 transition-colors group"
+            className="w-full bg-white rounded-xl md:rounded-2xl shadow-soft border border-gray-100 px-4 md:px-5 py-3 md:py-4 flex items-center gap-3 md:gap-4 hover:bg-red-50 hover:border-red-100 transition-colors group"
           >
-            <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center text-xl group-hover:bg-red-200 transition-colors">
+            <div className="w-9 h-9 md:w-10 md:h-10 rounded-lg md:rounded-xl bg-red-100 flex items-center justify-center text-lg md:text-xl group-hover:bg-red-200 transition-colors">
               🚪
             </div>
-            <span className="font-medium text-red-500">로그아웃</span>
+            <span className="font-medium text-red-500 text-sm md:text-base">로그아웃</span>
           </motion.button>
         </motion.div>
       </motion.div>
@@ -283,11 +306,11 @@ export default function SettingsPage() {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="fixed inset-x-4 top-[20%] md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-md bg-white rounded-3xl shadow-2xl z-50 overflow-hidden"
+              className="fixed inset-x-3 top-[15%] md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-md bg-white rounded-2xl md:rounded-3xl shadow-2xl z-50 overflow-hidden max-h-[75vh] overflow-y-auto"
             >
               {/* 모달 헤더 */}
-              <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-                <h2 className="text-lg font-bold text-gray-900">프로필 수정</h2>
+              <div className="flex items-center justify-between px-4 md:px-6 py-3 md:py-4 border-b border-gray-100">
+                <h2 className="text-base md:text-lg font-bold text-gray-900">프로필 수정</h2>
                 <button
                   onClick={() => setIsEditModalOpen(false)}
                   className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors"
@@ -309,11 +332,11 @@ export default function SettingsPage() {
               </div>
 
               {/* 모달 내용 */}
-              <div className="p-6 space-y-6">
+              <div className="p-4 md:p-6 space-y-4 md:space-y-6">
                 {/* 미리보기 */}
                 <div className="flex justify-center">
                   <div
-                    className="w-20 h-20 rounded-2xl flex items-center justify-center text-3xl font-bold text-white shadow-lg"
+                    className="w-16 h-16 md:w-20 md:h-20 rounded-xl md:rounded-2xl flex items-center justify-center text-2xl md:text-3xl font-bold text-white shadow-lg"
                     style={{ backgroundColor: editColor }}
                   >
                     {editName.charAt(0) || '?'}
@@ -322,7 +345,7 @@ export default function SettingsPage() {
 
                 {/* 이름 입력 */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-xs md:text-sm font-medium text-gray-700 mb-1.5 md:mb-2">
                     이름
                   </label>
                   <input
@@ -330,21 +353,21 @@ export default function SettingsPage() {
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
                     placeholder="이름을 입력하세요"
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900"
+                    className="w-full px-3 md:px-4 py-2.5 md:py-3 border-2 border-gray-200 rounded-lg md:rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900 text-sm md:text-base"
                   />
                 </div>
 
                 {/* 색상 선택 */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-3">
+                  <label className="block text-xs md:text-sm font-medium text-gray-700 mb-2 md:mb-3">
                     프로필 색상
                   </label>
-                  <div className="grid grid-cols-6 gap-2">
+                  <div className="grid grid-cols-6 gap-1.5 md:gap-2">
                     {COLORS.map((color) => (
                       <button
                         key={color}
                         onClick={() => setEditColor(color)}
-                        className={`w-10 h-10 rounded-xl transition-all ${
+                        className={`w-9 h-9 md:w-10 md:h-10 rounded-lg md:rounded-xl transition-all ${
                           editColor === color
                             ? 'ring-2 ring-offset-2 ring-gray-400 scale-110'
                             : 'hover:scale-105'
@@ -355,13 +378,55 @@ export default function SettingsPage() {
                   </div>
                 </div>
 
+                {/* 생일 입력 */}
+                <div>
+                  <label className="block text-xs md:text-sm font-medium text-gray-700 mb-1.5 md:mb-2">
+                    생일
+                  </label>
+                  <div className="flex gap-2 mb-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditBirthdayType('solar')}
+                      className={`flex-1 py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-medium transition-all ${
+                        editBirthdayType === 'solar'
+                          ? 'bg-primary-500 text-white'
+                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      }`}
+                    >
+                      양력
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditBirthdayType('lunar')}
+                      className={`flex-1 py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-medium transition-all ${
+                        editBirthdayType === 'lunar'
+                          ? 'bg-purple-500 text-white'
+                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      }`}
+                    >
+                      음력
+                    </button>
+                  </div>
+                  <input
+                    type="date"
+                    value={editBirthday}
+                    onChange={(e) => setEditBirthday(e.target.value)}
+                    className="w-full px-3 md:px-4 py-2.5 md:py-3 border-2 border-gray-200 rounded-lg md:rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all text-gray-900 text-sm md:text-base"
+                  />
+                  {editBirthdayType === 'lunar' && (
+                    <p className="text-[10px] md:text-xs text-purple-600 mt-1">
+                      음력 생일은 캘린더에 올해 양력 날짜로 표시됩니다
+                    </p>
+                  )}
+                </div>
+
                 {/* 버튼 */}
                 <motion.button
                   onClick={handleSaveProfile}
                   disabled={isLoading || !editName.trim()}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-semibold shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 transition-all disabled:opacity-70"
+                  className="w-full py-2.5 md:py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-lg md:rounded-xl font-semibold text-sm md:text-base shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/30 transition-all disabled:opacity-70"
                 >
                   {isLoading ? '저장 중...' : '저장하기'}
                 </motion.button>
@@ -396,19 +461,19 @@ function SettingItem({
   return (
     <motion.div
       whileHover={{ backgroundColor: 'rgba(0,0,0,0.02)' }}
-      className="w-full flex items-center gap-4 px-5 py-4 transition-colors"
+      className="w-full flex items-center gap-3 md:gap-4 px-4 md:px-5 py-3 md:py-4 transition-colors"
     >
-      <div className={`w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center text-xl`}>
+      <div className={`w-9 h-9 md:w-10 md:h-10 rounded-lg md:rounded-xl ${iconBg} flex items-center justify-center text-lg md:text-xl`}>
         {icon}
       </div>
-      <div className="flex-1 text-left">
-        <div className="font-medium text-gray-900">{title}</div>
-        <div className="text-sm text-gray-500">{subtitle}</div>
+      <div className="flex-1 text-left min-w-0">
+        <div className="font-medium text-gray-900 text-sm md:text-base">{title}</div>
+        <div className="text-xs md:text-sm text-gray-500 truncate">{subtitle}</div>
       </div>
       {badge && (
         <button
           onClick={onBadgeClick}
-          className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
+          className={`px-2.5 md:px-3 py-1 rounded-full text-[10px] md:text-xs font-medium transition-colors flex-shrink-0 ${
             badgeColor || 'bg-primary-100 text-primary-600 hover:bg-primary-200'
           }`}
         >
@@ -416,7 +481,7 @@ function SettingItem({
         </button>
       )}
       {!badge && !noArrow && (
-        <svg className="w-5 h-5 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-4 h-4 md:w-5 md:h-5 text-gray-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
         </svg>
       )}

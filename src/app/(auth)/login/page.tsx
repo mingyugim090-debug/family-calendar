@@ -133,7 +133,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 relative overflow-hidden flex items-center justify-center p-6">
+    <div className="min-h-screen bg-gray-50 relative overflow-hidden flex items-center justify-center p-4 md:p-6">
       {/* 배경 장식 */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
@@ -161,19 +161,19 @@ export default function LoginPage() {
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 0.1, type: 'spring' }}
-          className="text-center mb-8"
+          className="text-center mb-5 md:mb-8"
         >
           <div className="inline-block">
-            <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-primary-500 to-secondary-500 p-0.5 shadow-lg shadow-primary-500/25">
-              <div className="w-full h-full rounded-2xl bg-white flex items-center justify-center">
-                <span className="text-4xl">👨‍👩‍👧‍👦</span>
+            <div className="w-16 h-16 md:w-20 md:h-20 mx-auto rounded-xl md:rounded-2xl bg-gradient-to-br from-primary-500 to-secondary-500 p-0.5 shadow-lg shadow-primary-500/25">
+              <div className="w-full h-full rounded-xl md:rounded-2xl bg-white flex items-center justify-center">
+                <span className="text-3xl md:text-4xl">👨‍👩‍👧‍👦</span>
               </div>
             </div>
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 mt-5">
+          <h1 className="text-xl md:text-2xl font-bold text-gray-900 mt-4 md:mt-5">
             정호's Family
           </h1>
-          <p className="text-gray-500 mt-2">
+          <p className="text-gray-500 text-sm md:text-base mt-1.5 md:mt-2">
             {step === 'code' ? '가족 코드로 입장하세요' : '본인을 선택하세요'}
           </p>
         </motion.div>
@@ -183,7 +183,7 @@ export default function LoginPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white rounded-3xl shadow-soft-lg border border-gray-100 p-8"
+          className="bg-white rounded-2xl md:rounded-3xl shadow-soft-lg border border-gray-100 p-5 md:p-8"
         >
           <AnimatePresence mode="wait">
             {step === 'code' ? (
@@ -196,10 +196,10 @@ export default function LoginPage() {
               >
                 {/* 가족 코드 입력 */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-3 text-center">
+                  <label className="block text-xs md:text-sm font-medium text-gray-700 mb-2 md:mb-3 text-center">
                     가족 코드 4자리
                   </label>
-                  <div className="flex justify-center gap-3">
+                  <div className="flex justify-center gap-2 md:gap-3">
                     {inviteCode.map((digit, index) => (
                       <motion.input
                         key={index}
@@ -211,7 +211,7 @@ export default function LoginPage() {
                         onChange={(e) => handleCodeChange(index, e.target.value)}
                         onKeyDown={(e) => handleKeyDown(index, e)}
                         whileFocus={{ scale: 1.05 }}
-                        className="w-14 h-16 text-center text-2xl font-bold text-gray-900 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all"
+                        className="w-12 h-14 md:w-14 md:h-16 text-center text-xl md:text-2xl font-bold text-gray-900 border-2 border-gray-200 rounded-lg md:rounded-xl focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all"
                       />
                     ))}
                   </div>
@@ -241,10 +241,10 @@ export default function LoginPage() {
                 )}
 
                 {/* 안내 */}
-                <div className="p-4 bg-gray-50 rounded-xl">
-                  <div className="flex items-start gap-3">
-                    <span className="text-lg">💡</span>
-                    <p className="text-sm text-gray-600">
+                <div className="p-3 md:p-4 bg-gray-50 rounded-lg md:rounded-xl">
+                  <div className="flex items-start gap-2 md:gap-3">
+                    <span className="text-base md:text-lg">💡</span>
+                    <p className="text-xs md:text-sm text-gray-600">
                       가족 코드를 입력하면 구성원 목록이 나타납니다.
                       본인을 선택해서 로그인하세요.
                     </p>
@@ -271,8 +271,8 @@ export default function LoginPage() {
                 </button>
 
                 {/* 구성원 선택 */}
-                <div className="space-y-3">
-                  <p className="text-sm font-medium text-gray-700 text-center mb-4">
+                <div className="space-y-2 md:space-y-3">
+                  <p className="text-xs md:text-sm font-medium text-gray-700 text-center mb-3 md:mb-4">
                     {family?.name}의 구성원
                   </p>
                   {profiles.map((profile, index) => (
@@ -284,23 +284,23 @@ export default function LoginPage() {
                       onClick={() => handleProfileSelect(profile)}
                       whileHover={{ scale: 1.02, x: 4 }}
                       whileTap={{ scale: 0.98 }}
-                      className="w-full flex items-center gap-4 p-4 bg-gray-50 hover:bg-gray-100 rounded-2xl transition-colors"
+                      className="w-full flex items-center gap-3 md:gap-4 p-3 md:p-4 bg-gray-50 hover:bg-gray-100 rounded-xl md:rounded-2xl transition-colors"
                     >
                       <div
-                        className="w-14 h-14 rounded-xl flex items-center justify-center text-white text-xl font-bold shadow-md"
+                        className="w-11 h-11 md:w-14 md:h-14 rounded-lg md:rounded-xl flex items-center justify-center text-white text-lg md:text-xl font-bold shadow-md"
                         style={{ backgroundColor: profile.color }}
                       >
                         {profile.display_name.charAt(0)}
                       </div>
-                      <div className="flex-1 text-left">
-                        <p className="font-semibold text-gray-900 text-lg">
+                      <div className="flex-1 text-left min-w-0">
+                        <p className="font-semibold text-gray-900 text-base md:text-lg truncate">
                           {profile.display_name}
                         </p>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-xs md:text-sm text-gray-500">
                           {profile.role === 'admin' ? '관리자' : '구성원'}
                         </p>
                       </div>
-                      <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-4 h-4 md:w-5 md:h-5 text-gray-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
                     </motion.button>

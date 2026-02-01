@@ -1,6 +1,6 @@
 'use client';
 
-import { Navbar, BottomNav, BackToHome } from '@/components/layout';
+import { Navbar, BottomNav } from '@/components/layout';
 import { AuthGuard } from '@/components/auth/AuthGuard';
 
 export default function MainLayout({
@@ -12,9 +12,8 @@ export default function MainLayout({
     <AuthGuard>
       <div className="min-h-screen bg-gray-50">
         <Navbar />
-        <main className="pt-4 md:pt-24 pb-28 md:pb-8 px-4">
+        <main className="pt-4 md:pt-24 pb-20 md:pb-8 px-4 md:px-6">
           <div className="max-w-4xl mx-auto">
-            <BackToHome />
             {children}
           </div>
         </main>

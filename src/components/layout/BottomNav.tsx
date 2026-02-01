@@ -19,6 +19,12 @@ const navItems = [
     gradient: 'from-secondary-500 to-secondary-600',
   },
   {
+    href: '/story',
+    label: '스토리',
+    icon: StoryIcon,
+    gradient: 'from-purple-500 to-pink-500',
+  },
+  {
     href: '/settings',
     label: '설정',
     icon: SettingsIcon,
@@ -30,17 +36,17 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden pb-safe">
-      <div className="px-4 pb-4">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden pb-safe-area-inset-bottom">
+      <div className="px-4 pb-3">
         <motion.div
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           className={cn(
-            'flex items-center justify-around py-2 px-2',
-            'bg-white/80 backdrop-blur-2xl',
-            'rounded-2xl shadow-soft-lg',
-            'border border-white/50'
+            'flex items-center justify-around py-2 px-3',
+            'bg-white/95 backdrop-blur-2xl',
+            'rounded-2xl shadow-lg',
+            'border border-gray-200/50'
           )}
         >
           {navItems.map((item) => {
@@ -79,7 +85,7 @@ export function BottomNav() {
                     <Icon className={cn('w-6 h-6', isActive && 'drop-shadow-sm')} filled={isActive} />
                   </span>
                   <span className={cn(
-                    'relative z-10 text-xs font-medium',
+                    'relative z-10 text-xs font-semibold',
                     isActive ? 'text-white' : 'text-gray-500'
                   )}>
                     {item.label}
@@ -113,6 +119,21 @@ function GalleryIcon({ className, filled }: { className?: string; filled?: boole
         <path d="M4 3a2 2 0 00-2 2v14a2 2 0 002 2h16a2 2 0 002-2V5a2 2 0 00-2-2H4zm16 14.414l-4.707-4.707a1 1 0 00-1.414 0L11 15.586l-2.293-2.293a1 1 0 00-1.414 0L4 16.586V5h16v12.414zM8 9a2 2 0 11-4 0 2 2 0 014 0z" />
       ) : (
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+      )}
+    </svg>
+  );
+}
+
+function StoryIcon({ className, filled }: { className?: string; filled?: boolean }) {
+  return (
+    <svg className={className} fill={filled ? 'currentColor' : 'none'} stroke="currentColor" viewBox="0 0 24 24">
+      {filled ? (
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2-3.5l6-4.5-6-4.5v9z" />
+      ) : (
+        <>
+          <circle cx="12" cy="12" r="10" strokeWidth={1.5} />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 8l6 4-6 4V8z" />
+        </>
       )}
     </svg>
   );
