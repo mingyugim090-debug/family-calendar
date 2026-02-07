@@ -174,43 +174,43 @@ export default function CalendarPage() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="space-y-3 md:space-y-4"
+      className="space-y-3 md:space-y-4 pb-4"
     >
-      {/* 헤더 - 간소화된 모바일 스타일 */}
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl md:text-2xl font-bold text-gray-900">캘린더</h1>
+      {/* 헤더 - 모바일에서 숨김, 데스크톱에서만 표시 */}
+      <div className="hidden md:flex items-center justify-between">
+        <h1 className="text-2xl font-bold text-gray-900">캘린더</h1>
         <motion.button
           onClick={handleAddEvent}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.95 }}
-          className="flex items-center justify-center w-10 h-10 md:w-auto md:h-auto md:gap-2 md:px-5 md:py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-full md:rounded-xl font-medium shadow-lg shadow-primary-500/25"
+          className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-medium shadow-lg shadow-primary-500/25"
         >
-          <span className="text-xl md:text-lg">+</span>
-          <span className="hidden md:inline">일정 추가</span>
+          <span className="text-lg">+</span>
+          <span>일정 추가</span>
         </motion.button>
       </div>
 
       {/* 캘린더 카드 */}
       <div className="bg-white rounded-2xl md:rounded-3xl shadow-soft-lg border border-gray-100 overflow-hidden">
-        {/* 월 네비게이션 - 더 넓은 터치 영역 */}
-        <div className="flex items-center justify-between px-3 md:px-6 py-3 md:py-5 border-b border-gray-100">
-          <div className="flex items-center gap-1 md:gap-3">
+        {/* 월 네비게이션 - 모바일에서 더 넓은 터치 영역 */}
+        <div className="flex items-center justify-between px-4 md:px-6 py-4 md:py-5 border-b border-gray-100">
+          <div className="flex items-center gap-2 md:gap-3">
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={goToPrevMonth}
-              className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-full md:rounded-xl hover:bg-gray-100 text-gray-600 transition-colors active:bg-gray-200"
+              className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-600 transition-colors active:bg-gray-200"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </motion.button>
-            <h2 className="text-base md:text-xl font-bold text-gray-900 min-w-[100px] md:min-w-[140px] text-center">
+            <h2 className="text-lg md:text-xl font-bold text-gray-900 min-w-[110px] md:min-w-[140px] text-center">
               {format(currentDate, 'yyyy년 M월', { locale: ko })}
             </h2>
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={goToNextMonth}
-              className="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-full md:rounded-xl hover:bg-gray-100 text-gray-600 transition-colors active:bg-gray-200"
+              className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-600 transition-colors active:bg-gray-200"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -220,7 +220,7 @@ export default function CalendarPage() {
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={goToToday}
-            className="px-3 md:px-4 py-1.5 md:py-2 text-xs md:text-sm font-semibold text-primary-600 bg-primary-50 rounded-full md:rounded-lg hover:bg-primary-100 transition-colors active:bg-primary-200"
+            className="px-4 py-2 text-sm font-semibold text-primary-600 bg-primary-50 rounded-full hover:bg-primary-100 transition-colors active:bg-primary-200"
           >
             오늘
           </motion.button>
@@ -231,7 +231,7 @@ export default function CalendarPage() {
           {WEEKDAYS.map((day, i) => (
             <div
               key={day}
-              className={`py-2.5 md:py-3 text-center text-xs md:text-sm font-semibold ${
+              className={`py-3 text-center text-xs md:text-sm font-semibold ${
                 i === 0 ? 'text-red-500' : i === 6 ? 'text-blue-500' : 'text-gray-500'
               }`}
             >
@@ -240,10 +240,10 @@ export default function CalendarPage() {
           ))}
         </div>
 
-        {/* 날짜 그리드 - 모바일 최적화 */}
+        {/* 날짜 그리드 - 모바일에서 화면에 맞게 조정 */}
         <div className="grid grid-cols-7">
           {emptyDays.map((_, i) => (
-            <div key={`empty-${i}`} className="min-h-[80px] md:min-h-[120px] border-b border-r border-gray-50" />
+            <div key={`empty-${i}`} className="aspect-square md:min-h-[120px] border-b border-r border-gray-50" />
           ))}
           {days.map((day) => {
             const dayEvents = events.filter((event) =>
@@ -256,7 +256,7 @@ export default function CalendarPage() {
                 key={day.toISOString()}
                 onClick={() => handleDateClick(day)}
                 whileTap={{ scale: 0.98, backgroundColor: 'rgba(0,0,0,0.04)' }}
-                className={`min-h-[80px] md:min-h-[120px] p-1 md:p-1.5 border-b border-r border-gray-50 cursor-pointer transition-colors active:bg-gray-50 ${
+                className={`min-h-[75px] md:min-h-[120px] p-1 md:p-1.5 border-b border-r border-gray-50 cursor-pointer transition-colors active:bg-gray-50 ${
                   !isSameMonth(day, currentDate) ? 'opacity-30' : ''
                 }`}
               >
@@ -274,21 +274,26 @@ export default function CalendarPage() {
                   >
                     {format(day, 'd')}
                   </span>
-                  {/* 이벤트 표시 - 모바일에서는 점으로, 큰 화면에서는 텍스트로 */}
+                  {/* 이벤트 표시 - 모바일/데스크톱 모두 텍스트로 */}
                   <div className="mt-1 space-y-0.5">
-                    {/* 모바일: 점 표시 */}
-                    <div className="flex flex-wrap gap-1 md:hidden">
-                      {dayEvents.slice(0, 4).map((event) => (
+                    {/* 모바일: 작은 텍스트로 일정 표시 */}
+                    <div className="md:hidden space-y-0.5">
+                      {dayEvents.slice(0, 2).map((event) => (
                         <div
                           key={event.id}
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            event.is_birthday ? 'bg-gradient-to-r from-pink-400 to-purple-400' : ''
+                          onClick={(e) => handleEventClick(event, e)}
+                          className={`text-[9px] leading-tight px-1 py-0.5 rounded truncate text-white font-medium ${
+                            event.is_birthday
+                              ? 'bg-gradient-to-r from-pink-400 to-purple-400 cursor-default'
+                              : 'cursor-pointer'
                           }`}
                           style={event.is_birthday ? {} : { backgroundColor: event.color }}
-                        />
+                        >
+                          {event.title}
+                        </div>
                       ))}
-                      {dayEvents.length > 4 && (
-                        <span className="text-[8px] text-gray-400">+{dayEvents.length - 4}</span>
+                      {dayEvents.length > 2 && (
+                        <span className="text-[8px] text-gray-400 pl-1">+{dayEvents.length - 2}</span>
                       )}
                     </div>
                     {/* 데스크톱: 텍스트 표시 */}
@@ -321,6 +326,20 @@ export default function CalendarPage() {
           })}
         </div>
       </div>
+
+      {/* 모바일 플로팅 일정 추가 버튼 */}
+      <motion.button
+        initial={{ scale: 0 }}
+        animate={{ scale: 1 }}
+        whileTap={{ scale: 0.9 }}
+        onClick={handleAddEvent}
+        className="fixed right-4 bottom-24 md:hidden w-14 h-14 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-full shadow-lg flex items-center justify-center z-40"
+        style={{ boxShadow: '0 4px 20px rgba(255, 107, 107, 0.4)' }}
+      >
+        <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+        </svg>
+      </motion.button>
 
       {/* 일정 모달 */}
       <EventModal

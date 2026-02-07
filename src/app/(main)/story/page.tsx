@@ -148,7 +148,7 @@ export default function StoryPage() {
         {/* 내 스토리 섹션 */}
         <section>
           <h2 className="text-lg font-semibold text-gray-800 mb-4">내 스토리</h2>
-          <div className="flex gap-4">
+          <div className="flex gap-4 items-start">
             {profile && (
               <div className="flex flex-col items-center">
                 <StoryCircle
@@ -159,6 +159,9 @@ export default function StoryPage() {
                     const myStories = storiesByProfile.get(profile.id);
                     if (myStories && myStories.length > 0) {
                       openStoryViewer(profile);
+                    } else {
+                      // 스토리가 없으면 업로드 모달 열기
+                      setIsStoryUploadOpen(true);
                     }
                   }}
                   isAddButton
@@ -166,25 +169,6 @@ export default function StoryPage() {
                   currentProfileId={profile.id}
                 />
               </div>
-            )}
-
-            {/* 내 스토리가 없을 때 안내 */}
-            {profile && !storiesByProfile.has(profile.id) && (
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="flex-1 bg-white rounded-2xl p-4 border border-gray-100 shadow-sm flex items-center gap-3"
-              >
-                <div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
-                  <svg className="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-gray-800 font-medium text-sm">오늘의 순간을 공유해보세요</p>
-                  <p className="text-gray-500 text-xs">스토리는 24시간 후 자동으로 사라집니다</p>
-                </div>
-              </motion.div>
             )}
           </div>
         </section>
@@ -285,23 +269,16 @@ export default function StoryPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center py-12"
+            className="text-center py-8"
           >
-            <div className="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-10 h-10 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+              <svg className="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="10" strokeWidth={1.5} />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 8l6 4-6 4V8z" />
               </svg>
             </div>
-            <h3 className="text-lg font-semibold text-gray-800 mb-2">아직 스토리가 없어요</h3>
-            <p className="text-gray-500 text-sm mb-6">첫 번째 스토리를 공유해보세요!</p>
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setIsStoryUploadOpen(true)}
-              className="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full font-medium text-sm shadow-lg"
-            >
-              스토리 만들기
-            </motion.button>
+            <h3 className="text-base font-semibold text-gray-800 mb-1">아직 스토리가 없어요</h3>
+            <p className="text-gray-500 text-sm">우측 하단 버튼으로 첫 스토리를 공유해보세요!</p>
           </motion.div>
         )}
       </div>

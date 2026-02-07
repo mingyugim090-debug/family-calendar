@@ -1299,18 +1299,20 @@ export default function GalleryPage() {
         }}
       />
 
-      {/* 모바일 플로팅 업로드 버튼 */}
+      {/* 모바일 플로팅 업로드 버튼 - 더 눈에 띄게 */}
       <motion.button
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
+        initial={{ scale: 0, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ delay: 0.5 }}
         whileTap={{ scale: 0.9 }}
         onClick={() => openUploadModal()}
-        className="fixed right-4 bottom-24 md:hidden w-14 h-14 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-full shadow-lg flex items-center justify-center z-40"
-        style={{ boxShadow: '0 4px 20px rgba(255, 107, 107, 0.4)' }}
+        className="fixed right-4 bottom-24 md:hidden w-16 h-16 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-full shadow-2xl flex flex-col items-center justify-center z-40 border-4 border-white"
+        style={{ boxShadow: '0 8px 30px rgba(245, 158, 11, 0.5)' }}
       >
-        <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
         </svg>
+        <span className="text-[9px] font-bold mt-0.5">사진</span>
       </motion.button>
     </div>
   );
